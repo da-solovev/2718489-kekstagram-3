@@ -1,7 +1,10 @@
 const MIN_COUNT_LIKES = 15;
 const MAX_COUNT_LIKES = 200;
+const MIN_COUNT_COMMENTS = 0;
 const MAX_COUNT_COMMENTS = 30;
-const COUNT_AVATARS = 6;
+const MIN_AVATAR_NUM = 1;
+const MAX_AVATAR_NUM = 6;
+const BASE_COUNT_PHOTOS = 25;
 
 const PHOTO_DESCRIPTIONS = [
   'Закат над морем',
@@ -48,47 +51,21 @@ const getRandomInteger = (min, max) => {
 
 const getRandomElementFromArray = (arr) => arr[getRandomInteger(0, arr.length - 1)];
 
-const createRandomIdFromRangeGenerator = (min, max) => {
-  const previousValues = [];
+const createComment = (id) => (
+  {
+    id,
+    avatar: `img/avatar-${getRandomInteger(MIN_AVATAR_NUM, MAX_AVATAR_NUM)}.svg`,
+    message: getRandomElementFromArray(MESSAGES),
+    name: getRandomElementFromArray(NAMES),
+  }
+);
 
-  return () => {
-    let currentValues = getRandomInteger(min, max);
-    if (previousValues.length >= max - min + 1) {
-      return null;
-    }
-    while (previousValues.includes(currentValues)) {
-      currentValues = getRandomInteger(min, max);
-    }
-    previousValues.push(currentValues);
-    return currentValues;
-  };
-};
-
-const createGenerator = (maxNumberId) => ({
-  generatePhotoId: createRandomIdFromRangeGenerator(1, maxNumberId),
-  generateCommentId: createRandomIdFromRangeGenerator(1, maxNumberId * MAX_COUNT_COMMENTS),
-  generateCommentCount: createRandomIdFromRangeGenerator(0, MAX_COUNT_COMMENTS),
+const createPhoto = (id) => ({
+  id,
+  url: `photos/${id}.jpg`,
+  description: getRandomElementFromArray(PHOTO_DESCRIPTIONS),
+  likes: getRandomInteger(MIN_COUNT_LIKES, MAX_COUNT_LIKES),
+  comments: Array.from({length: getRandomInteger(MIN_COUNT_COMMENTS, MAX_COUNT_COMMENTS)}, (_, index) => createComment(index))
 });
 
-const createPhoto = ({ generatePhotoId, generateCommentId, generateCommentCount }) => {
-  const id = generatePhotoId();
-
-  return {
-    id,
-    url: `photos/${id}.jpg`,
-    description: getRandomElementFromArray(PHOTO_DESCRIPTIONS),
-    likes: getRandomInteger(MIN_COUNT_LIKES, MAX_COUNT_LIKES),
-    comments: Array.from({length: generateCommentCount()}, () => ({
-      id: generateCommentId(),
-      avatar: `img/avatar-${getRandomInteger(1, COUNT_AVATARS)}.svg`,
-      message: getRandomElementFromArray(MESSAGES),
-      name: getRandomElementFromArray(NAMES),
-    }))
-  };
-};
-
-const generatePhotos = (countPhotos = 25) => {
-  const generator = createGenerator(countPhotos);
-
-  return Array.from({length: countPhotos}, () => createPhoto(generator));
-};
+const generatePhotos = (countPhotos = BASE_COUNT_PHOTOS) => Array.from({length: countPhotos}, (_, index) => createPhoto(index));
