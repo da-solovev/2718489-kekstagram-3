@@ -14,3 +14,17 @@ const getNumbersFromString = (str) => {
   const result = str.split('').filter((char) => !Number.isNaN(parseInt(char, 10))).join('');
   return result.length > 0 ? Math.abs(parseInt(result, 10)) : NaN;
 };
+
+const isValidMeetingTime = (startWork, endWork, startMeet, durationMinutes) => {
+  const calculateMinutesByTime = (time) => {
+    const [ hours, minutes ] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const startWorkingDate = calculateMinutesByTime(startWork);
+  const endWorkingDate = calculateMinutesByTime(endWork);
+  const startMeetingDate = calculateMinutesByTime(startMeet);
+  const endMeetingDate = startMeetingDate + durationMinutes;
+
+  return startMeetingDate >= startWorkingDate && endMeetingDate <= endWorkingDate;
+};
