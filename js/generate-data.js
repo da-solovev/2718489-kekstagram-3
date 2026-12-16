@@ -1,4 +1,4 @@
-import { getRandomInteger, getRandomElementFromArray } from './util';
+import { getRandomInteger, getRandomElementFromArray } from './util.js';
 
 const MIN_COUNT_LIKES = 15;
 const MAX_COUNT_LIKES = 200;
@@ -60,6 +60,6 @@ const createPhoto = (id) => ({
   comments: Array.from({length: getRandomInteger(MIN_COUNT_COMMENTS, MAX_COUNT_COMMENTS)}, (_, index) => createComment(index))
 });
 
-const generatePhotos = (countPhotos = BASE_COUNT_PHOTOS) => Array.from({length: countPhotos}, (_, index) => createPhoto(index));
+const generatePhotos = (countPhotos = BASE_COUNT_PHOTOS) => Array.from({length: countPhotos}, (_, index) => createPhoto(index + 1));
 
 export { generatePhotos };
