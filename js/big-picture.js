@@ -35,6 +35,7 @@ const showLoadMoreBtn = () => {
 
 const openBigPicture = (picture) => {
   const { url, description, likes, comments } = picture;
+
   curCommentsList = comments;
 
   document.body.classList.add('modal-open');
