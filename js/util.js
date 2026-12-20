@@ -8,4 +8,6 @@ const getRandomInteger = (min, max) => {
 
 const getRandomElementFromArray = (arr) => arr[getRandomInteger(0, arr.length - 1)];
 
-export { getRandomInteger, getRandomElementFromArray };
+const isEscapeKey = (event) => event.key === 'Escape';
+
+export { getRandomInteger, getRandomElementFromArray, isEscapeKey };
